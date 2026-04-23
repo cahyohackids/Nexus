@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # 1. Python ML Engine (FastAPI)
+  ml-engine:
+    build: 
+      context: ./ml-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - WORKERS=4
+    networks:
+      - nexus_net
+
+  # 2. Golang API Gateway (WebSocket Server)
+  gateway:
+    build: 
+      context: ./gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - ml-engine
+    networks:
+      - nexus_net
+
+  # 3. Vanilla JS Frontend Dashboard (Nginx)
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - gateway
+    networks:
+      - nexus_net
+
+networks:
+  nexus_net:
+    driver: bridge

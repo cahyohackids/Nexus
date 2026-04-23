@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | AI Anomaly Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    
+    <div class="dashboard">
+        <header>
+            <div class="logo">
+                <div class="pulse-dot"></div>
+                <h1>NEXUS</h1>
+            </div>
+            <div class="status-badge connected" id="ws-status">Connecting...</div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- CPU Card -->
+            <div class="glass-card metric-card">
+                <h3>Compute Node (CPU)</h3>
+                <div class="value" id="cpu-val">0.0%</div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="cpu-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Memory Card -->
+            <div class="glass-card metric-card">
+                <h3>Memory Subsystem</h3>
+                <div class="value" id="mem-val">0.0%</div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="mem-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Latency Card -->
+            <div class="glass-card metric-card">
+                <h3>Network Latency</h3>
+                <div class="value" id="lat-val">0ms</div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="lat-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- AI Engine Status -->
+            <div class="glass-card analysis-card">
+                <div class="analysis-header">
+                    <h3>AI Threat Analysis</h3>
+                    <p class="subtitle">Isolation Forest Z-Score</p>
+                </div>
+                <div class="risk-meter">
+                    <div class="risk-circle" id="risk-circle">
+                        <span id="risk-score">0.0</span>
+                    </div>
+                </div>
+                <div class="anomaly-alert" id="anomaly-alert">
+                    Awaiting Telemetry...
+                </div>
+            </div>
+
+            <!-- Live Stream Log -->
+            <div class="glass-card log-card">
+                <div class="log-header">
+                    <h3>Real-time Event Stream</h3>
+                    <div class="live-indicator">LIVE</div>
+                </div>
+                <div class="terminal" id="terminal">
+                    <!-- Logs go here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
